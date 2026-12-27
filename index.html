@@ -1,195 +1,521 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Prabakaran Rengaraj - Profile</title>
+    <meta name="description" content="Prabakaran Rengaraj — Full Stack PHP & SaaS Engineering Leader building cloud-native commerce and product ecosystems with high-performing teams.">
+    <meta name="theme-color" content="#070b14">
+    <title>Prabakaran Rengaraj — Full Stack PHP &amp; SaaS Engineering Leader</title>
+
+    <!-- Prevent theme flash on load -->
+    <script>
+        (function () {
+            try {
+                var saved = localStorage.getItem('pr-theme');
+                if (saved === 'light' || saved === 'dark') {
+                    document.documentElement.setAttribute('data-theme', saved);
+                }
+            } catch (e) {}
+        })();
+    </script>
+
+    <!-- Typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
     <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
 </head>
 <body>
-    <!-- Navigation -->
-    <nav class="navbar">
-        <div class="container">
-            <div class="nav-brand">Prabakaran Rengaraj</div>
-            <ul class="nav-menu">
-                <li><a href="#home" class="nav-link">Home</a></li>
-                <li><a href="#about" class="nav-link">About</a></li>
-                <li><a href="#skills" class="nav-link">Skills</a></li>
-                <li><a href="#experience" class="nav-link">Experience</a></li>
-                <li><a href="#contact" class="nav-link">Contact</a></li>
-            </ul>
-            <div class="hamburger">
-                <span></span>
-                <span></span>
-                <span></span>
+    <!-- Ambient Background Layer -->
+    <div class="ambient-bg" aria-hidden="true">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="orb orb-3"></div>
+        <div class="grid-overlay"></div>
+    </div>
+
+    <!-- Scroll Progress Bar -->
+    <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+    <!-- Floating Navigation -->
+    <header class="navbar" id="navbar">
+        <div class="nav-inner">
+            <a href="#home" class="nav-brand" aria-label="Prabakaran Rengaraj Home">
+                <span class="brand-monogram">PR</span>
+                <span class="brand-name">Prabakaran Rengaraj</span>
+            </a>
+
+            <nav class="nav-menu" id="navMenu" aria-label="Primary navigation">
+                <a href="#home" class="nav-link active">Home</a>
+                <a href="#about" class="nav-link">About</a>
+                <a href="#experience" class="nav-link">Experience</a>
+                <a href="#achievements" class="nav-link">Impact</a>
+                <a href="#skills" class="nav-link">Skills</a>
+                <a href="#education" class="nav-link">Education</a>
+                <a href="#contact" class="nav-link">Contact</a>
+            </nav>
+
+            <div class="nav-actions">
+                <button type="button" class="icon-btn" id="themeToggle" aria-label="Toggle color theme" title="Toggle light/dark theme">
+                    <i class="fas fa-sun icon-sun"></i>
+                    <i class="fas fa-moon icon-moon"></i>
+                </button>
+                <a href="#contact" class="nav-cta">Let's Talk</a>
+                <button type="button" class="hamburger" id="hamburger" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="navMenu">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
             </div>
         </div>
-    </nav>
+    </header>
 
-    <!-- Hero Section -->
-    <section id="home" class="hero">
-        <div class="container">
-            <div class="hero-content">
-                <h1 class="hero-name">Prabakaran Rengaraj</h1>
-                <p class="hero-title">Full Stack PHP & SaaS Engineering Leader</p>
-                <p class="hero-subtitle">Building cloud-native commerce & product ecosystems with high-performing teams.</p>
-                <div class="hero-contact">
-                    <div class="contact-item">
-                        <i class="fas fa-envelope"></i>
-                        <a href="mailto:roma.praba@gmail.com">roma.praba@gmail.com</a>
+    <main>
+        <!-- Hero Section -->
+        <section id="home" class="hero">
+            <div class="container hero-grid">
+                <div class="hero-copy">
+                    <div class="status-pill reveal">
+                        <span class="status-dot"></span>
+                        <span>Team Lead @ Klio-Tech LLP &middot; Chennai</span>
                     </div>
-                    <div class="contact-item">
-                        <i class="fas fa-phone"></i>
-                        <a href="tel:+919790237418">+91 97902 37418</a>
-                    </div>
-                    <div class="contact-item">
-                        <i class="fas fa-map-marker-alt"></i>
-                        <span>Thuraiyur, Trichy – 621 010</span>
-                    </div>
-                </div>
-                <div class="hero-buttons">
-                    <a href="#about" class="btn btn-primary">View Profile</a>
-                    <a href="#contact" class="btn btn-secondary">Contact Me</a>
-                </div>
-            </div>
-        </div>
-        <div class="scroll-indicator">
-            <i class="fas fa-chevron-down"></i>
-        </div>
-    </section>
 
-    <!-- Academic Qualification -->
-    <section class="section education">
-        <div class="container">
-            <h2 class="section-title">Academic Qualification</h2>
-            <div class="timeline">
-                <div class="timeline-item fade-in">
-                    <div class="timeline-marker"></div>
-                    <div class="timeline-content">
-                        <h3>MBA (Finance Management)</h3>
-                        <p class="timeline-institution">Bharathiyar University, Coimbatore</p>
-                        <p class="timeline-grade">Second Class</p>
+                    <h1 class="hero-name reveal" style="--delay: 0.06s">
+                        Prabakaran<br>
+                        <span class="gradient-text">Rengaraj</span>
+                    </h1>
+
+                    <p class="hero-title reveal" style="--delay: 0.12s">
+                        Full Stack PHP &amp; SaaS Engineering Leader
+                    </p>
+
+                    <p class="hero-subtitle reveal" style="--delay: 0.18s">
+                        Building cloud-native commerce &amp; product ecosystems with high-performing teams.
+                    </p>
+
+                    <div class="hero-buttons reveal" style="--delay: 0.24s">
+                        <a href="#experience" class="btn btn-primary">
+                            <span>Explore Experience</span>
+                            <i class="fas fa-arrow-right"></i>
+                        </a>
+                        <a href="#contact" class="btn btn-secondary">
+                            <span>Contact Me</span>
+                        </a>
+                        <button type="button" class="btn btn-ghost" id="printProfileBtn" title="Print or Save as PDF">
+                            <i class="fas fa-file-arrow-down"></i>
+                            <span>Save PDF</span>
+                        </button>
+                    </div>
+
+                    <div class="hero-meta reveal" style="--delay: 0.3s">
+                        <a href="mailto:roma.praba@gmail.com" class="meta-chip">
+                            <i class="fas fa-envelope"></i>
+                            <span>roma.praba@gmail.com</span>
+                        </a>
+                        <a href="tel:+919790237418" class="meta-chip">
+                            <i class="fas fa-phone"></i>
+                            <span>+91 97902 37418</span>
+                        </a>
+                        <span class="meta-chip">
+                            <i class="fas fa-location-dot"></i>
+                            <span>Thuraiyur, Trichy &ndash; 621 010</span>
+                        </span>
                     </div>
                 </div>
-                <div class="timeline-item fade-in">
-                    <div class="timeline-marker"></div>
-                    <div class="timeline-content">
-                        <h3>B.E. (Electronics and Communication Engineering)</h3>
-                        <p class="timeline-institution">Jayaram College of Engineering & Technology, Trichy</p>
-                        <p class="timeline-grade">Anna University, Chennai – 73%</p>
-                        <p class="timeline-year">April 2009</p>
-                    </div>
-                </div>
-                <div class="timeline-item fade-in">
-                    <div class="timeline-marker"></div>
-                    <div class="timeline-content">
-                        <h3>HSC</h3>
-                        <p class="timeline-institution">Govt. Hr. Sec School, Manjini (Po), Attur (Tk), Salem (Dt)</p>
-                        <p class="timeline-grade">72%</p>
-                        <p class="timeline-year">April 2005</p>
-                    </div>
-                </div>
-                <div class="timeline-item fade-in">
-                    <div class="timeline-marker"></div>
-                    <div class="timeline-content">
-                        <h3>SSLC</h3>
-                        <p class="timeline-institution">Govt. Hr. Sec School, Manjini (Po), Attur (Tk), Salem (Dt)</p>
-                        <p class="timeline-grade">85.5%</p>
-                        <p class="timeline-year">April 2003</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
 
-    <!-- Career Objective -->
-    <section id="about" class="section career-objective">
-        <div class="container">
-            <h2 class="section-title">Career Objective</h2>
-            <div class="content-box fade-in">
-                <p>To pursue a demanding career within an organization that champions continuous learning, innovation, and exposure to emerging technologies—enabling me to drive both organizational impact and personal growth in Information Technology.</p>
-                <p>Creative full-stack leader with 13+ years of experience crafting SaaS and eCommerce platforms, coaching cross-functional teams, and delivering scalable, data-driven solutions with PHP, Node.js, AngularJS, ReactJS, and cloud-native services.</p>
-            </div>
-        </div>
-    </section>
-
-    <!-- Professional Snapshot -->
-    <section class="section profile-summary">
-        <div class="container">
-            <h2 class="section-title">Professional Snapshot</h2>
-            <div class="content-box fade-in">
-                <ul class="profile-list">
-                    <li>Architect and scale subscription commerce and SaaS platforms that align product strategy with technology execution for global clients.</li>
-                    <li>Hands-on across PHP ecosystems (CakePHP, CodeIgniter, Kohana), Node.js, ReactJS, AngularJS, REST, Swagger, RabbitMQ, and Apache Solr.</li>
-                    <li>Mentor, coach, and uplift delivery excellence through agile workflows, peer reviews, and a collaboration-first mindset.</li>
-                </ul>
-            </div>
-        </div>
-    </section>
-
-    <!-- Achievements -->
-    <section class="section achievements">
-        <div class="container">
-            <h2 class="section-title">Achievements</h2>
-            <div class="achievements-grid">
-                <div class="achievement-card fade-in">
-                    <i class="fas fa-trophy"></i>
-                    <h3>DiveShop360 SaaS Platform</h3>
-                    <p>Directed the end-to-end lifecycle of DiveShop360, enabling international dive retailers to run subscription commerce at scale.</p>
-                </div>
-                <div class="achievement-card fade-in">
-                    <i class="fas fa-people-group"></i>
-                    <h3>Multi-domain SaaS Leadership</h3>
-                    <p>Led cross-functional squads delivering PHP and Node.js powered SaaS and product ecosystems across multiple client domains.</p>
-                </div>
-                <div class="achievement-card fade-in">
-                    <i class="fas fa-network-wired"></i>
-                    <h3>Messaging & Search Automation</h3>
-                    <p>Integrated RabbitMQ and Apache Solr to unlock real-time analytics, automation workflows, and contextual search experiences.</p>
-                </div>
-                <div class="achievement-card fade-in">
-                    <i class="fas fa-cubes"></i>
-                    <h3>Microservices Transformation</h3>
-                    <p>Piloted the move from a monolith to microservice-first architecture, boosting scalability and deployment agility by 40%.</p>
-                </div>
-                <div class="achievement-card fade-in">
-                    <i class="fas fa-clipboard-check"></i>
-                    <h3>Agile Delivery Excellence</h3>
-                    <p>Established peer-review rituals, agile workflows, and CI/CD pipelines that elevated code quality and release velocity.</p>
-                </div>
-                <div class="achievement-card fade-in">
-                    <i class="fas fa-user-group"></i>
-                    <h3>People-first Coaching</h3>
-                    <p>Mentored developers, fostered a communication-first culture, and accelerated adoption of new technologies across teams.</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Technical Skills -->
-    <section id="skills" class="section skills">
-        <div class="container">
-            <h2 class="section-title">Technical Skills</h2>
-            
-            <!-- Skill Categories -->
-            <div class="skill-categories">
-                <div class="skill-category-header fade-in">
-                    <h3><i class="fas fa-code-branch"></i> Core Engineering</h3>
-                </div>
-                <div class="skills-container">
-                    <div class="skill-card fade-in">
-                        <div class="skill-icon-wrapper">
-                            <div class="circular-progress" data-percent="95">
-                                <svg class="progress-ring" width="120" height="120">
-                                    <circle class="progress-ring-circle-bg" cx="60" cy="60" r="54"></circle>
-                                    <circle class="progress-ring-circle" cx="60" cy="60" r="54"></circle>
-                                </svg>
+                <!-- Executive Spotlight Card -->
+                <aside class="hero-card-wrap reveal" style="--delay: 0.18s" aria-label="Executive profile highlights">
+                    <div class="spotlight-card profile-card" data-spotlight>
+                        <div class="profile-card-top">
+                            <div class="avatar-ring">
+                                <span class="avatar-initials">PR</span>
                             </div>
-                            <i class="fas fa-layer-group skill-icon"></i>
+                            <div class="profile-card-id">
+                                <strong>Prabakaran R.</strong>
+                                <span>SaaS &amp; eCommerce Architect</span>
+                            </div>
+                            <span class="live-badge">ACTIVE</span>
                         </div>
-                        <h4>Full-Stack & Frameworks</h4>
+
+                        <div class="kpi-grid">
+                            <div class="kpi-item">
+                                <span class="kpi-value" data-count="13" data-suffix="+">13+</span>
+                                <span class="kpi-label">Years Experience</span>
+                            </div>
+                            <div class="kpi-item">
+                                <span class="kpi-value" data-count="40" data-suffix="%">40%</span>
+                                <span class="kpi-label">Release Agility Lift</span>
+                            </div>
+                            <div class="kpi-item">
+                                <span class="kpi-value" data-count="10" data-suffix="+">10+</span>
+                                <span class="kpi-label">Engineers Mentored</span>
+                            </div>
+                            <div class="kpi-item">
+                                <span class="kpi-value" data-count="7" data-suffix="">7</span>
+                                <span class="kpi-label">Career Milestones</span>
+                            </div>
+                        </div>
+
+                        <div class="card-divider"></div>
+
+                        <div class="stack-preview">
+                            <span class="stack-label">CORE STACK</span>
+                            <div class="stack-pills">
+                                <span>PHP</span>
+                                <span>Node.js</span>
+                                <span>ReactJS</span>
+                                <span>AngularJS</span>
+                                <span>Microservices</span>
+                                <span>RabbitMQ</span>
+                                <span>Apache Solr</span>
+                                <span>AWS S3</span>
+                            </div>
+                        </div>
+
+                        <div class="card-footer-row">
+                            <span class="card-flagship">
+                                <i class="fas fa-trophy"></i>
+                                Flagship: DiveShop360 SaaS
+                            </span>
+                            <button type="button" class="copy-inline-btn" data-copy="roma.praba@gmail.com" data-label="Email">
+                                <i class="far fa-copy"></i>
+                                <span>Copy Email</span>
+                            </button>
+                        </div>
+                    </div>
+                </aside>
+            </div>
+
+            <a href="#about" class="scroll-cue" aria-label="Scroll to About section">
+                <span class="scroll-mouse">
+                    <span class="scroll-wheel"></span>
+                </span>
+            </a>
+        </section>
+
+        <!-- About: Career Objective & Professional Snapshot -->
+        <section id="about" class="section">
+            <div class="container">
+                <div class="section-header reveal">
+                    <span class="section-eyebrow">01 / ABOUT</span>
+                    <h2 class="section-title">Leadership &amp; Engineering Focus</h2>
+                    <p class="section-lead">Aligning product vision, resilient architecture, and people-first engineering delivery.</p>
+                </div>
+
+                <div class="about-grid">
+                    <article class="glass-card about-objective reveal" data-spotlight>
+                        <div class="card-icon-badge">
+                            <i class="fas fa-compass"></i>
+                        </div>
+                        <h3>Career Objective</h3>
+                        <p>To pursue a demanding career within an organization that champions continuous learning, innovation, and exposure to emerging technologies&mdash;enabling me to drive both organizational impact and personal growth in Information Technology.</p>
+                        <p>Creative full-stack leader with 13+ years of experience crafting SaaS and eCommerce platforms, coaching cross-functional teams, and delivering scalable, data-driven solutions with PHP, Node.js, AngularJS, ReactJS, and cloud-native services.</p>
+                    </article>
+
+                    <article class="glass-card about-snapshot reveal" style="--delay: 0.1s" data-spotlight>
+                        <div class="card-icon-badge cyan">
+                            <i class="fas fa-bolt"></i>
+                        </div>
+                        <h3>Professional Snapshot</h3>
+                        <ul class="check-list">
+                            <li>
+                                <i class="fas fa-check-circle"></i>
+                                <span>Architect and scale subscription commerce and SaaS platforms that align product strategy with technology execution for global clients.</span>
+                            </li>
+                            <li>
+                                <i class="fas fa-check-circle"></i>
+                                <span>Hands-on across PHP ecosystems (CakePHP, CodeIgniter, Kohana), Node.js, ReactJS, AngularJS, REST, Swagger, RabbitMQ, and Apache Solr.</span>
+                            </li>
+                            <li>
+                                <i class="fas fa-check-circle"></i>
+                                <span>Mentor, coach, and uplift delivery excellence through agile workflows, peer reviews, and a collaboration-first mindset.</span>
+                            </li>
+                        </ul>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- Work Experience -->
+        <section id="experience" class="section section-alt">
+            <div class="container">
+                <div class="section-header reveal">
+                    <span class="section-eyebrow">02 / EXPERIENCE</span>
+                    <h2 class="section-title">Work Experience</h2>
+                    <p class="section-lead">From software engineering foundations to leading cloud-native SaaS teams.</p>
+                </div>
+
+                <div class="experience-timeline">
+                    <article class="exp-item is-current reveal">
+                        <div class="exp-marker">
+                            <span class="marker-pulse"></span>
+                        </div>
+                        <div class="glass-card exp-card" data-spotlight>
+                            <div class="exp-top">
+                                <div>
+                                    <div class="exp-role-row">
+                                        <h3>Team Lead</h3>
+                                        <span class="current-pill">Current</span>
+                                    </div>
+                                    <p class="exp-company">
+                                        <i class="fas fa-building"></i>
+                                        Klio-Tech LLP, Chennai
+                                    </p>
+                                </div>
+                                <span class="exp-duration">Nov 2023 &ndash; Present</span>
+                            </div>
+                            <ul class="exp-details">
+                                <li>Steer SaaS feature roadmaps, aligning client goals with engineering execution across cloud-native microservices.</li>
+                                <li>Coach developers on architecture, code quality, and deployment best practices for mission-critical onboarding and support modules.</li>
+                            </ul>
+                        </div>
+                    </article>
+
+                    <article class="exp-item reveal">
+                        <div class="exp-marker"></div>
+                        <div class="glass-card exp-card" data-spotlight>
+                            <div class="exp-top">
+                                <div>
+                                    <h3>Team Lead</h3>
+                                    <p class="exp-company">
+                                        <i class="fas fa-building"></i>
+                                        Klio-Tech Pvt Ltd, Chennai
+                                    </p>
+                                </div>
+                                <span class="exp-duration">Feb 2018 &ndash; Nov 2023</span>
+                            </div>
+                            <ul class="exp-details">
+                                <li>Directed a 10-member engineering squad delivering multi-domain SaaS and product-based solutions powered by PHP and Node.js.</li>
+                                <li>Championed the shift from monolith to microservices, increasing platform scalability and release cadence by 40%.</li>
+                            </ul>
+                        </div>
+                    </article>
+
+                    <article class="exp-item reveal">
+                        <div class="exp-marker"></div>
+                        <div class="glass-card exp-card" data-spotlight>
+                            <div class="exp-top">
+                                <div>
+                                    <h3>Senior Web Developer</h3>
+                                    <p class="exp-company">
+                                        <i class="fas fa-building"></i>
+                                        Agna Business Solutions Pvt Ltd, Coimbatore
+                                    </p>
+                                </div>
+                                <span class="exp-duration">Aug 2017 &ndash; Dec 2017</span>
+                            </div>
+                            <ul class="exp-details">
+                                <li>Owned delivery of bespoke web applications, coordinating discovery, sprint planning, and releases directly with clients.</li>
+                                <li>Introduced reusable modules and deployment automation that shortened turnaround for service engagements.</li>
+                            </ul>
+                        </div>
+                    </article>
+
+                    <article class="exp-item reveal">
+                        <div class="exp-marker"></div>
+                        <div class="glass-card exp-card" data-spotlight>
+                            <div class="exp-top">
+                                <div>
+                                    <h3>Software Engineer</h3>
+                                    <p class="exp-company">
+                                        <i class="fas fa-building"></i>
+                                        Versatile Soft Solutions, Puducherry
+                                    </p>
+                                </div>
+                                <span class="exp-duration">Jan 2015 &ndash; Aug 2017</span>
+                            </div>
+                            <ul class="exp-details">
+                                <li>Delivered web services for Australian clients including DigitalCentral and Compass, integrating responsive UX with robust APIs.</li>
+                                <li>Handled end-to-end lifecycle&mdash;from scope definition and client demos to deployment and QA sign-off.</li>
+                            </ul>
+                        </div>
+                    </article>
+
+                    <article class="exp-item reveal">
+                        <div class="exp-marker"></div>
+                        <div class="glass-card exp-card" data-spotlight>
+                            <div class="exp-top">
+                                <div>
+                                    <h3>Senior PHP Developer &amp; Trainee TL</h3>
+                                    <p class="exp-company">
+                                        <i class="fas fa-building"></i>
+                                        Software Pottikadai, Coimbatore
+                                    </p>
+                                </div>
+                                <span class="exp-duration">Mar 2014 &ndash; Dec 2014</span>
+                            </div>
+                            <ul class="exp-details">
+                                <li>Managed a 10-member product team delivering company web applications and the official corporate site.</li>
+                                <li>Standardized coding practices and mentored junior developers to elevate delivery quality.</li>
+                            </ul>
+                        </div>
+                    </article>
+
+                    <article class="exp-item reveal">
+                        <div class="exp-marker"></div>
+                        <div class="glass-card exp-card" data-spotlight>
+                            <div class="exp-top">
+                                <div>
+                                    <h3>Senior PHP Developer &amp; Trainee TL</h3>
+                                    <p class="exp-company">
+                                        <i class="fas fa-building"></i>
+                                        NDOT Technologies Pvt Ltd, Coimbatore
+                                    </p>
+                                </div>
+                                <span class="exp-duration">Dec 2012 &ndash; Mar 2014</span>
+                            </div>
+                            <ul class="exp-details">
+                                <li>Delivered auction, classifieds, and image-sharing product suites using Kohana and CodeIgniter frameworks.</li>
+                                <li>Instituted version control, peer reviews, and release governance for a 10-member engineering pod.</li>
+                            </ul>
+                        </div>
+                    </article>
+
+                    <article class="exp-item reveal">
+                        <div class="exp-marker"></div>
+                        <div class="glass-card exp-card" data-spotlight>
+                            <div class="exp-top">
+                                <div>
+                                    <h3>Software Engineer</h3>
+                                    <p class="exp-company">
+                                        <i class="fas fa-building"></i>
+                                        Hiox Softwares Pvt Ltd, Coimbatore
+                                    </p>
+                                </div>
+                                <span class="exp-duration">Oct 2010 &ndash; Oct 2012</span>
+                            </div>
+                            <ul class="exp-details">
+                                <li>Designed and deployed web utility scripts powering company resource portals and consumer products.</li>
+                                <li>Collaborated with a compact team on architecture, coding standards, and iterative feature releases.</li>
+                            </ul>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- Achievements / Impact -->
+        <section id="achievements" class="section">
+            <div class="container">
+                <div class="section-header reveal">
+                    <span class="section-eyebrow">03 / IMPACT &amp; ACHIEVEMENTS</span>
+                    <h2 class="section-title">Key Achievements</h2>
+                    <p class="section-lead">Measurable outcomes across platform architecture, automation, and engineering leadership.</p>
+                </div>
+
+                <div class="achievements-grid">
+                    <article class="glass-card achievement-card reveal" data-spotlight>
+                        <div class="achievement-top">
+                            <div class="card-icon-badge">
+                                <i class="fas fa-trophy"></i>
+                            </div>
+                            <span class="achievement-index">01</span>
+                        </div>
+                        <h3>DiveShop360 SaaS Platform</h3>
+                        <p>Directed the end-to-end lifecycle of DiveShop360, enabling international dive retailers to run subscription commerce at scale.</p>
+                    </article>
+
+                    <article class="glass-card achievement-card reveal" style="--delay: 0.06s" data-spotlight>
+                        <div class="achievement-top">
+                            <div class="card-icon-badge cyan">
+                                <i class="fas fa-people-group"></i>
+                            </div>
+                            <span class="achievement-index">02</span>
+                        </div>
+                        <h3>Multi-domain SaaS Leadership</h3>
+                        <p>Led cross-functional squads delivering PHP and Node.js powered SaaS and product ecosystems across multiple client domains.</p>
+                    </article>
+
+                    <article class="glass-card achievement-card reveal" style="--delay: 0.12s" data-spotlight>
+                        <div class="achievement-top">
+                            <div class="card-icon-badge violet">
+                                <i class="fas fa-network-wired"></i>
+                            </div>
+                            <span class="achievement-index">03</span>
+                        </div>
+                        <h3>Messaging &amp; Search Automation</h3>
+                        <p>Integrated RabbitMQ and Apache Solr to unlock real-time analytics, automation workflows, and contextual search experiences.</p>
+                    </article>
+
+                    <article class="glass-card achievement-card reveal" data-spotlight>
+                        <div class="achievement-top">
+                            <div class="card-icon-badge rose">
+                                <i class="fas fa-cubes"></i>
+                            </div>
+                            <span class="achievement-index">04</span>
+                        </div>
+                        <h3>Microservices Transformation</h3>
+                        <p>Piloted the move from a monolith to microservice-first architecture, boosting scalability and deployment agility by 40%.</p>
+                    </article>
+
+                    <article class="glass-card achievement-card reveal" style="--delay: 0.06s" data-spotlight>
+                        <div class="achievement-top">
+                            <div class="card-icon-badge emerald">
+                                <i class="fas fa-clipboard-check"></i>
+                            </div>
+                            <span class="achievement-index">05</span>
+                        </div>
+                        <h3>Agile Delivery Excellence</h3>
+                        <p>Established peer-review rituals, agile workflows, and CI/CD pipelines that elevated code quality and release velocity.</p>
+                    </article>
+
+                    <article class="glass-card achievement-card reveal" style="--delay: 0.12s" data-spotlight>
+                        <div class="achievement-top">
+                            <div class="card-icon-badge amber">
+                                <i class="fas fa-user-group"></i>
+                            </div>
+                            <span class="achievement-index">06</span>
+                        </div>
+                        <h3>People-first Coaching</h3>
+                        <p>Mentored developers, fostered a communication-first culture, and accelerated adoption of new technologies across teams.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- Technical Skills -->
+        <section id="skills" class="section section-alt">
+            <div class="container">
+                <div class="section-header reveal">
+                    <span class="section-eyebrow">04 / TECHNICAL SKILLS</span>
+                    <h2 class="section-title">Technology &amp; Tooling</h2>
+                    <p class="section-lead">Full-stack depth spanning APIs, modern UI frameworks, messaging queues, search, and cloud tooling.</p>
+                </div>
+
+                <!-- Interactive Filter Tabs -->
+                <div class="filter-tabs reveal" role="tablist" aria-label="Filter skills by category">
+                    <button type="button" class="filter-tab active" role="tab" aria-selected="true" data-filter="all">All Domains</button>
+                    <button type="button" class="filter-tab" role="tab" aria-selected="false" data-filter="core">Core Engineering</button>
+                    <button type="button" class="filter-tab" role="tab" aria-selected="false" data-filter="platform">Platforms &amp; Delivery</button>
+                </div>
+
+                <div class="skills-grid" id="skillsGrid">
+                    <article class="glass-card skill-card reveal" data-category="core" data-spotlight>
+                        <div class="skill-card-head">
+                            <div class="circular-progress" data-percent="95">
+                                <svg class="progress-ring" viewBox="0 0 120 120" aria-hidden="true">
+                                    <defs>
+                                        <linearGradient id="ringGradIndigo" x1="0%" y1="0%" x2="100%" y2="100%">
+                                            <stop offset="0%" stop-color="#818cf8" />
+                                            <stop offset="100%" stop-color="#22d3ee" />
+                                        </linearGradient>
+                                    </defs>
+                                    <circle class="progress-ring-bg" cx="60" cy="60" r="50"></circle>
+                                    <circle class="progress-ring-fill" cx="60" cy="60" r="50" stroke="url(#ringGradIndigo)"></circle>
+                                </svg>
+                                <div class="ring-center">
+                                    <span class="ring-percent">95%</span>
+                                </div>
+                            </div>
+                            <div class="skill-heading">
+                                <span class="skill-cat-tag">Core Engineering</span>
+                                <h3>Full-Stack &amp; Frameworks</h3>
+                            </div>
+                        </div>
                         <div class="skill-tags">
                             <span>PHP</span>
                             <span>CakePHP</span>
@@ -199,18 +525,30 @@
                             <span>REST APIs</span>
                             <span>Swagger</span>
                         </div>
-                    </div>
-                    <div class="skill-card fade-in">
-                        <div class="skill-icon-wrapper">
+                    </article>
+
+                    <article class="glass-card skill-card reveal" style="--delay: 0.06s" data-category="core" data-spotlight>
+                        <div class="skill-card-head">
                             <div class="circular-progress" data-percent="90">
-                                <svg class="progress-ring" width="120" height="120">
-                                    <circle class="progress-ring-circle-bg" cx="60" cy="60" r="54"></circle>
-                                    <circle class="progress-ring-circle" cx="60" cy="60" r="54"></circle>
+                                <svg class="progress-ring" viewBox="0 0 120 120" aria-hidden="true">
+                                    <defs>
+                                        <linearGradient id="ringGradCyan" x1="0%" y1="0%" x2="100%" y2="100%">
+                                            <stop offset="0%" stop-color="#22d3ee" />
+                                            <stop offset="100%" stop-color="#a78bfa" />
+                                        </linearGradient>
+                                    </defs>
+                                    <circle class="progress-ring-bg" cx="60" cy="60" r="50"></circle>
+                                    <circle class="progress-ring-fill" cx="60" cy="60" r="50" stroke="url(#ringGradCyan)"></circle>
                                 </svg>
+                                <div class="ring-center">
+                                    <span class="ring-percent">90%</span>
+                                </div>
                             </div>
-                            <i class="fas fa-laptop-code skill-icon"></i>
+                            <div class="skill-heading">
+                                <span class="skill-cat-tag">Core Engineering</span>
+                                <h3>Front-end Engineering</h3>
+                            </div>
                         </div>
-                        <h4>Front-end Engineering</h4>
                         <div class="skill-tags">
                             <span>ReactJS</span>
                             <span>AngularJS</span>
@@ -219,24 +557,30 @@
                             <span>HTML5/CSS3</span>
                             <span>Responsive UI</span>
                         </div>
-                    </div>
-                </div>
+                    </article>
 
-                <div class="skill-category-header fade-in">
-                    <h3><i class="fas fa-server"></i> Platforms & Delivery</h3>
-                </div>
-                <div class="skills-container">
-                    <div class="skill-card fade-in">
-                        <div class="skill-icon-wrapper">
+                    <article class="glass-card skill-card reveal" data-category="platform" data-spotlight>
+                        <div class="skill-card-head">
                             <div class="circular-progress" data-percent="88">
-                                <svg class="progress-ring" width="120" height="120">
-                                    <circle class="progress-ring-circle-bg" cx="60" cy="60" r="54"></circle>
-                                    <circle class="progress-ring-circle" cx="60" cy="60" r="54"></circle>
+                                <svg class="progress-ring" viewBox="0 0 120 120" aria-hidden="true">
+                                    <defs>
+                                        <linearGradient id="ringGradViolet" x1="0%" y1="0%" x2="100%" y2="100%">
+                                            <stop offset="0%" stop-color="#a78bfa" />
+                                            <stop offset="100%" stop-color="#fb7185" />
+                                        </linearGradient>
+                                    </defs>
+                                    <circle class="progress-ring-bg" cx="60" cy="60" r="50"></circle>
+                                    <circle class="progress-ring-fill" cx="60" cy="60" r="50" stroke="url(#ringGradViolet)"></circle>
                                 </svg>
+                                <div class="ring-center">
+                                    <span class="ring-percent">88%</span>
+                                </div>
                             </div>
-                            <i class="fas fa-database skill-icon"></i>
+                            <div class="skill-heading">
+                                <span class="skill-cat-tag">Platforms &amp; Delivery</span>
+                                <h3>Data &amp; Messaging</h3>
+                            </div>
                         </div>
-                        <h4>Data & Messaging</h4>
                         <div class="skill-tags">
                             <span>MySQL</span>
                             <span>MongoDB</span>
@@ -244,18 +588,30 @@
                             <span>RabbitMQ</span>
                             <span>Apache Solr</span>
                         </div>
-                    </div>
-                    <div class="skill-card fade-in">
-                        <div class="skill-icon-wrapper">
+                    </article>
+
+                    <article class="glass-card skill-card reveal" style="--delay: 0.06s" data-category="platform" data-spotlight>
+                        <div class="skill-card-head">
                             <div class="circular-progress" data-percent="85">
-                                <svg class="progress-ring" width="120" height="120">
-                                    <circle class="progress-ring-circle-bg" cx="60" cy="60" r="54"></circle>
-                                    <circle class="progress-ring-circle" cx="60" cy="60" r="54"></circle>
+                                <svg class="progress-ring" viewBox="0 0 120 120" aria-hidden="true">
+                                    <defs>
+                                        <linearGradient id="ringGradEmerald" x1="0%" y1="0%" x2="100%" y2="100%">
+                                            <stop offset="0%" stop-color="#34d399" />
+                                            <stop offset="100%" stop-color="#22d3ee" />
+                                        </linearGradient>
+                                    </defs>
+                                    <circle class="progress-ring-bg" cx="60" cy="60" r="50"></circle>
+                                    <circle class="progress-ring-fill" cx="60" cy="60" r="50" stroke="url(#ringGradEmerald)"></circle>
                                 </svg>
+                                <div class="ring-center">
+                                    <span class="ring-percent">85%</span>
+                                </div>
                             </div>
-                            <i class="fas fa-tools skill-icon"></i>
+                            <div class="skill-heading">
+                                <span class="skill-cat-tag">Platforms &amp; Delivery</span>
+                                <h3>DevOps &amp; Tooling</h3>
+                            </div>
                         </div>
-                        <h4>DevOps & Tooling</h4>
                         <div class="skill-tags">
                             <span>AWS S3</span>
                             <span>Git</span>
@@ -267,198 +623,220 @@
                             <span>S3 Browser</span>
                             <span>Robo 3T</span>
                         </div>
-                    </div>
+                    </article>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <!-- Work Experience -->
-    <section id="experience" class="section experience">
-        <div class="container">
-            <h2 class="section-title">Work Experience</h2>
-            <div class="experience-timeline">
-                <div class="exp-item fade-in">
-                    <div class="exp-marker"></div>
-                    <div class="exp-content">
-                        <div class="exp-header">
-                            <h3>Team Lead</h3>
-                            <span class="exp-company">Klio-Tech LLP, Chennai</span>
-                            <span class="exp-duration">Nov 2023 - Present</span>
-                        </div>
-                        <ul class="exp-details">
-                            <li>Steer SaaS feature roadmaps, aligning client goals with engineering execution across cloud-native microservices.</li>
-                            <li>Coach developers on architecture, code quality, and deployment best practices for mission-critical onboarding and support modules.</li>
-                        </ul>
-                    </div>
+        <!-- Academic Qualification -->
+        <section id="education" class="section">
+            <div class="container">
+                <div class="section-header reveal">
+                    <span class="section-eyebrow">05 / EDUCATION</span>
+                    <h2 class="section-title">Academic Qualification</h2>
+                    <p class="section-lead">Combining electronics &amp; communication engineering rigor with finance management leadership.</p>
                 </div>
-                <div class="exp-item fade-in">
-                    <div class="exp-marker"></div>
-                    <div class="exp-content">
-                        <div class="exp-header">
-                            <h3>Team Lead</h3>
-                            <span class="exp-company">Klio-Tech Pvt Ltd, Chennai</span>
-                            <span class="exp-duration">Feb 2018 – Nov 2023</span>
+
+                <div class="education-grid">
+                    <article class="glass-card edu-card reveal" data-spotlight>
+                        <div class="edu-top">
+                            <span class="edu-icon"><i class="fas fa-graduation-cap"></i></span>
+                            <span class="edu-badge">Postgraduate</span>
                         </div>
-                        <ul class="exp-details">
-                            <li>Directed a 10-member engineering squad delivering multi-domain SaaS and product-based solutions powered by PHP and Node.js.</li>
-                            <li>Championed the shift from monolith to microservices, increasing platform scalability and release cadence by 40%.</li>
-                        </ul>
-                    </div>
-                </div>
-                <div class="exp-item fade-in">
-                    <div class="exp-marker"></div>
-                    <div class="exp-content">
-                        <div class="exp-header">
-                            <h3>Senior Web Developer</h3>
-                            <span class="exp-company">Agna Business Solutions Pvt Ltd, Coimbatore</span>
-                            <span class="exp-duration">Aug 2017 – Dec 2017</span>
+                        <h3>MBA (Finance Management)</h3>
+                        <p class="edu-institution">Bharathiyar University, Coimbatore</p>
+                        <div class="edu-meta">
+                            <span class="edu-grade">Second Class</span>
                         </div>
-                        <ul class="exp-details">
-                            <li>Owned delivery of bespoke web applications, coordinating discovery, sprint planning, and releases directly with clients.</li>
-                            <li>Introduced reusable modules and deployment automation that shortened turnaround for service engagements.</li>
-                        </ul>
-                    </div>
-                </div>
-                <div class="exp-item fade-in">
-                    <div class="exp-marker"></div>
-                    <div class="exp-content">
-                        <div class="exp-header">
-                            <h3>Software Engineer</h3>
-                            <span class="exp-company">Versatile Soft Solutions, Puducherry</span>
-                            <span class="exp-duration">Jan 2015 – Aug 2017</span>
+                    </article>
+
+                    <article class="glass-card edu-card reveal" style="--delay: 0.06s" data-spotlight>
+                        <div class="edu-top">
+                            <span class="edu-icon cyan"><i class="fas fa-microchip"></i></span>
+                            <span class="edu-badge">April 2009</span>
                         </div>
-                        <ul class="exp-details">
-                            <li>Delivered web services for Australian clients including DigitalCentral and Compass, integrating responsive UX with robust APIs.</li>
-                            <li>Handled end-to-end lifecycle—from scope definition and client demos to deployment and QA sign-off.</li>
-                        </ul>
-                    </div>
-                </div>
-                <div class="exp-item fade-in">
-                    <div class="exp-marker"></div>
-                    <div class="exp-content">
-                        <div class="exp-header">
-                            <h3>Senior PHP Developer & Trainee TL</h3>
-                            <span class="exp-company">Software Pottikadai, Coimbatore</span>
-                            <span class="exp-duration">Mar 2014 – Dec 2014</span>
+                        <h3>B.E. (Electronics and Communication Engineering)</h3>
+                        <p class="edu-institution">Jayaram College of Engineering &amp; Technology, Trichy</p>
+                        <div class="edu-meta">
+                            <span class="edu-grade">Anna University, Chennai &ndash; 73%</span>
                         </div>
-                        <ul class="exp-details">
-                            <li>Managed a 10-member product team delivering company web applications and the official corporate site.</li>
-                            <li>Standardized coding practices and mentored junior developers to elevate delivery quality.</li>
-                        </ul>
-                    </div>
-                </div>
-                <div class="exp-item fade-in">
-                    <div class="exp-marker"></div>
-                    <div class="exp-content">
-                        <div class="exp-header">
-                            <h3>Senior PHP Developer & Trainee TL</h3>
-                            <span class="exp-company">NDOT Technologies Pvt Ltd, Coimbatore</span>
-                            <span class="exp-duration">Dec 2012 – Mar 2014</span>
+                    </article>
+
+                    <article class="glass-card edu-card reveal" data-spotlight>
+                        <div class="edu-top">
+                            <span class="edu-icon violet"><i class="fas fa-book-open"></i></span>
+                            <span class="edu-badge">April 2005</span>
                         </div>
-                        <ul class="exp-details">
-                            <li>Delivered auction, classifieds, and image-sharing product suites using Kohana and CodeIgniter frameworks.</li>
-                            <li>Instituted version control, peer reviews, and release governance for a 10-member engineering pod.</li>
-                        </ul>
-                    </div>
-                </div>
-                <div class="exp-item fade-in">
-                    <div class="exp-marker"></div>
-                    <div class="exp-content">
-                        <div class="exp-header">
-                            <h3>Software Engineer</h3>
-                            <span class="exp-company">Hiox Softwares Pvt Ltd, Coimbatore</span>
-                            <span class="exp-duration">Oct 2010 – Oct 2012</span>
+                        <h3>HSC</h3>
+                        <p class="edu-institution">Govt. Hr. Sec School, Manjini (Po), Attur (Tk), Salem (Dt)</p>
+                        <div class="edu-meta">
+                            <span class="edu-grade">72%</span>
                         </div>
-                        <ul class="exp-details">
-                            <li>Designed and deployed web utility scripts powering company resource portals and consumer products.</li>
-                            <li>Collaborated with a compact team on architecture, coding standards, and iterative feature releases.</li>
-                        </ul>
-                    </div>
+                    </article>
+
+                    <article class="glass-card edu-card reveal" style="--delay: 0.06s" data-spotlight>
+                        <div class="edu-top">
+                            <span class="edu-icon emerald"><i class="fas fa-award"></i></span>
+                            <span class="edu-badge">April 2003</span>
+                        </div>
+                        <h3>SSLC</h3>
+                        <p class="edu-institution">Govt. Hr. Sec School, Manjini (Po), Attur (Tk), Salem (Dt)</p>
+                        <div class="edu-meta">
+                            <span class="edu-grade">85.5%</span>
+                        </div>
+                    </article>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <!-- Personal Details -->
-    <section class="section personal-details">
-        <div class="container">
-            <h2 class="section-title">Personal Details</h2>
-            <div class="personal-grid fade-in">
-                <div class="personal-item">
-                    <strong>Father's Name:</strong> L. Rengeraj
+        <!-- Personal Details -->
+        <section id="personal" class="section section-alt">
+            <div class="container">
+                <div class="section-header reveal">
+                    <span class="section-eyebrow">06 / PERSONAL PROFILE</span>
+                    <h2 class="section-title">Personal Details</h2>
                 </div>
-                <div class="personal-item">
-                    <strong>Date of Birth:</strong> 21st May, 1988
-                </div>
-                <div class="personal-item">
-                    <strong>Permanent Address:</strong> No: 3, Gangaramman Kovil St, Thuraiyur, Trichy-621 010
-                </div>
-                <div class="personal-item">
-                    <strong>Phone No:</strong> +91 90255 97944
-                </div>
-                <div class="personal-item">
-                    <strong>Gender:</strong> Male
-                </div>
-                <div class="personal-item">
-                    <strong>Nationality:</strong> Indian
-                </div>
-                <div class="personal-item">
-                    <strong>Religion:</strong> Hindu
-                </div>
-                <div class="personal-item">
-                    <strong>Marital Status:</strong> Married
-                </div>
-                <div class="personal-item">
-                    <strong>Languages Known:</strong> Tamil and English
-                </div>
-                <div class="personal-item">
-                    <strong>Hobbies:</strong> Cooking, Listening & Singing Songs, Watching TV
+
+                <div class="glass-card personal-dossier reveal" data-spotlight>
+                    <dl class="dossier-grid">
+                        <div class="dossier-item">
+                            <dt><i class="fas fa-user"></i> Father's Name</dt>
+                            <dd>L. Rengeraj</dd>
+                        </div>
+                        <div class="dossier-item">
+                            <dt><i class="fas fa-cake-candles"></i> Date of Birth</dt>
+                            <dd>21st May, 1988</dd>
+                        </div>
+                        <div class="dossier-item">
+                            <dt><i class="fas fa-phone"></i> Phone No</dt>
+                            <dd><a href="tel:+919025597944">+91 90255 97944</a></dd>
+                        </div>
+                        <div class="dossier-item">
+                            <dt><i class="fas fa-venus-mars"></i> Gender</dt>
+                            <dd>Male</dd>
+                        </div>
+                        <div class="dossier-item">
+                            <dt><i class="fas fa-flag"></i> Nationality</dt>
+                            <dd>Indian</dd>
+                        </div>
+                        <div class="dossier-item">
+                            <dt><i class="fas fa-om"></i> Religion</dt>
+                            <dd>Hindu</dd>
+                        </div>
+                        <div class="dossier-item">
+                            <dt><i class="fas fa-ring"></i> Marital Status</dt>
+                            <dd>Married</dd>
+                        </div>
+                        <div class="dossier-item">
+                            <dt><i class="fas fa-language"></i> Languages Known</dt>
+                            <dd>Tamil and English</dd>
+                        </div>
+                        <div class="dossier-item dossier-wide">
+                            <dt><i class="fas fa-house"></i> Permanent Address</dt>
+                            <dd>No: 3, Gangaramman Kovil St, Thuraiyur, Trichy-621 010</dd>
+                        </div>
+                        <div class="dossier-item dossier-wide">
+                            <dt><i class="fas fa-heart"></i> Hobbies</dt>
+                            <dd>Cooking, Listening &amp; Singing Songs, Watching TV</dd>
+                        </div>
+                    </dl>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <!-- Contact/Footer -->
-    <section id="contact" class="section contact">
-        <div class="container">
-            <h2 class="section-title">Get In Touch</h2>
-            <div class="contact-content fade-in">
-                <div class="contact-info">
-                    <div class="contact-card">
-                        <i class="fas fa-envelope"></i>
+        <!-- Contact Section -->
+        <section id="contact" class="section">
+            <div class="container">
+                <div class="section-header reveal">
+                    <span class="section-eyebrow">07 / CONTACT</span>
+                    <h2 class="section-title">Get In Touch</h2>
+                    <p class="section-lead">Open to engineering leadership conversations, SaaS architecture discussions, and meaningful collaborations.</p>
+                </div>
+
+                <div class="contact-banner glass-card reveal" data-spotlight>
+                    <div class="contact-banner-copy">
+                        <h3>Let's build scalable products together.</h3>
+                        <p>Reach out directly via email or phone &mdash; I'm always happy to connect.</p>
+                    </div>
+                    <div class="contact-banner-actions">
+                        <a href="mailto:roma.praba@gmail.com" class="btn btn-primary">
+                            <i class="fas fa-paper-plane"></i>
+                            <span>Send an Email</span>
+                        </a>
+                        <a href="tel:+919790237418" class="btn btn-secondary">
+                            <i class="fas fa-phone"></i>
+                            <span>Call Now</span>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="contact-grid">
+                    <article class="glass-card contact-card reveal" data-spotlight>
+                        <div class="card-icon-badge">
+                            <i class="fas fa-envelope"></i>
+                        </div>
                         <h3>Email</h3>
-                        <a href="mailto:roma.praba@gmail.com">roma.praba@gmail.com</a>
-                    </div>
-                    <div class="contact-card">
-                        <i class="fas fa-phone"></i>
+                        <a href="mailto:roma.praba@gmail.com" class="contact-value">roma.praba@gmail.com</a>
+                        <button type="button" class="copy-btn" data-copy="roma.praba@gmail.com" data-label="Email address">
+                            <i class="far fa-copy"></i>
+                            <span>Copy email</span>
+                        </button>
+                    </article>
+
+                    <article class="glass-card contact-card reveal" style="--delay: 0.06s" data-spotlight>
+                        <div class="card-icon-badge cyan">
+                            <i class="fas fa-phone"></i>
+                        </div>
                         <h3>Phone</h3>
-                        <a href="tel:+919790237418">+91 97902 37418</a>
-                    </div>
-                    <div class="contact-card">
-                        <i class="fas fa-map-marker-alt"></i>
+                        <a href="tel:+919790237418" class="contact-value">+91 97902 37418</a>
+                        <button type="button" class="copy-btn" data-copy="+91 97902 37418" data-label="Phone number">
+                            <i class="far fa-copy"></i>
+                            <span>Copy number</span>
+                        </button>
+                    </article>
+
+                    <article class="glass-card contact-card reveal" style="--delay: 0.12s" data-spotlight>
+                        <div class="card-icon-badge violet">
+                            <i class="fas fa-map-marker-alt"></i>
+                        </div>
                         <h3>Address</h3>
-                        <p>No.5 Gangaramman Kovil St,<br>Thuraiyur, Trichy – 621 010</p>
-                    </div>
+                        <p class="contact-value">No.5 Gangaramman Kovil St,<br>Thuraiyur, Trichy &ndash; 621 010</p>
+                    </article>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
+    </main>
 
     <!-- Footer -->
     <footer class="footer">
-        <div class="container">
-            <p>&copy; 2024 R. Prabakaran. All rights reserved.</p>
-            <p class="declaration">I hereby declare that the above information is true to the best of my knowledge and belief.</p>
+        <div class="container footer-inner">
+            <div class="footer-brand">
+                <span class="brand-monogram small">PR</span>
+                <div>
+                    <p class="footer-copy">&copy; <span id="currentYear">2026</span> R. Prabakaran. All rights reserved.</p>
+                    <p class="declaration">I hereby declare that the above information is true to the best of my knowledge and belief.</p>
+                </div>
+            </div>
+            <div class="footer-links">
+                <a href="#home">Top</a>
+                <a href="#experience">Experience</a>
+                <a href="#skills">Skills</a>
+                <a href="#contact">Contact</a>
+            </div>
         </div>
     </footer>
 
-    <!-- Back to Top Button -->
-    <button id="backToTop" class="back-to-top">
+    <!-- Back to Top -->
+    <button type="button" id="backToTop" class="back-to-top" aria-label="Back to top">
         <i class="fas fa-arrow-up"></i>
     </button>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast" role="status" aria-live="polite">
+        <i class="fas fa-check-circle"></i>
+        <span id="toastMessage">Copied to clipboard</span>
+    </div>
 
     <script src="script.js"></script>
 </body>
 </html>
-

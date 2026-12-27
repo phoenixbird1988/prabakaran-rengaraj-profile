@@ -1,276 +1,344 @@
-$(document).ready(function() {
-    // Mobile Menu Toggle
-    $('.hamburger').on('click', function() {
-        $(this).toggleClass('active');
-        $('.nav-menu').toggleClass('active');
-    });
+(function () {
+    'use strict';
 
-    // Close mobile menu when clicking on a link
-    $('.nav-link').on('click', function() {
-        $('.nav-menu').removeClass('active');
-        $('.hamburger').removeClass('active');
-    });
+    const root = document.documentElement;
+    const navbar = document.getElementById('navbar');
+    const navMenu = document.getElementById('navMenu');
+    const hamburger = document.getElementById('hamburger');
+    const navLinks = Array.from(document.querySelectorAll('.nav-link'));
+    const themeToggle = document.getElementById('themeToggle');
+    const themeColorMeta = document.querySelector('meta[name="theme-color"]');
+    const scrollProgress = document.getElementById('scrollProgress');
+    const backToTop = document.getElementById('backToTop');
+    const toast = document.getElementById('toast');
+    const toastMessage = document.getElementById('toastMessage');
+    const printProfileBtn = document.getElementById('printProfileBtn');
+    const yearEl = document.getElementById('currentYear');
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    // Smooth Scroll for Navigation Links
-    $('a[href^="#"]').on('click', function(e) {
-        e.preventDefault();
-        var target = $(this.getAttribute('href'));
-        if (target.length) {
-            $('html, body').animate({
-                scrollTop: target.offset().top - 70
-            }, 800);
+    // ------------------------------------------------------------------
+    // Dynamic Copyright Year
+    // ------------------------------------------------------------------
+    if (yearEl) {
+        yearEl.textContent = String(new Date().getFullYear());
+    }
+
+    // ------------------------------------------------------------------
+    // Theme Toggle (Dark / Light)
+    // ------------------------------------------------------------------
+    function applyTheme(theme) {
+        root.setAttribute('data-theme', theme);
+        if (themeColorMeta) {
+            themeColorMeta.setAttribute('content', theme === 'light' ? '#f8fafc' : '#070b14');
         }
-    });
+        try {
+            localStorage.setItem('pr-theme', theme);
+        } catch (e) {
+            // Storage unavailable (private mode, etc.)
+        }
+    }
 
-    // Active Navigation Link on Scroll
-    $(window).on('scroll', function() {
-        var scrollPos = $(window).scrollTop() + 100;
-        
-        $('.nav-link').each(function() {
-            var currLink = $(this);
-            var refElement = $(currLink.attr('href'));
-            
-            if (refElement.length && refElement.position().top <= scrollPos && 
-                refElement.position().top + refElement.height() > scrollPos) {
-                $('.nav-link').removeClass('active');
-                currLink.addClass('active');
-            }
-        });
-    });
-
-    // Scroll Animation - Fade In Elements
-    function checkScroll() {
-        $('.fade-in').each(function() {
-            var elementTop = $(this).offset().top;
-            var elementBottom = elementTop + $(this).outerHeight();
-            var viewportTop = $(window).scrollTop();
-            var viewportBottom = viewportTop + $(window).height();
-
-            if (elementBottom > viewportTop && elementTop < viewportBottom) {
-                $(this).addClass('visible');
-            }
+    if (themeToggle) {
+        themeToggle.addEventListener('click', () => {
+            const current = root.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
+            applyTheme(current === 'light' ? 'dark' : 'light');
         });
     }
 
-    // Initial check
-    checkScroll();
+    // ------------------------------------------------------------------
+    // Mobile Menu Drawer
+    // ------------------------------------------------------------------
+    function setMenuOpen(isOpen) {
+        if (!navMenu || !hamburger) return;
+        navMenu.classList.toggle('active', isOpen);
+        hamburger.classList.toggle('active', isOpen);
+        hamburger.setAttribute('aria-expanded', String(isOpen));
+    }
 
-    // Check on scroll
-    $(window).on('scroll', function() {
-        checkScroll();
+    if (hamburger) {
+        hamburger.addEventListener('click', () => {
+            const isOpen = navMenu.classList.contains('active');
+            setMenuOpen(!isOpen);
+        });
+    }
+
+    navLinks.forEach((link) => {
+        link.addEventListener('click', () => setMenuOpen(false));
     });
 
-    // Animate Circular Progress Rings on Scroll
-    var skillsAnimated = [];
-    var circumference = 2 * Math.PI * 54; // radius = 54
-    
-    function animateCircularProgress() {
-        $('.circular-progress').each(function() {
-            var $this = $(this);
-            var element = $this[0];
-            
-            if (skillsAnimated.indexOf(element) === -1) {
-                var skillsSection = $('#skills');
-                var skillsTop = skillsSection.offset().top;
-                var skillsBottom = skillsTop + skillsSection.outerHeight();
-                var viewportTop = $(window).scrollTop();
-                var viewportBottom = viewportTop + $(window).height();
-                var elementTop = $this.offset().top;
-                
-                if (elementTop < viewportBottom && elementTop > viewportTop - 200) {
-                    var percent = parseInt($this.attr('data-percent'));
-                    var offset = circumference - (percent / 100) * circumference;
-                    
-                    $this.find('.progress-ring-circle').css({
-                        'stroke-dashoffset': offset
-                    });
-                    
-                    skillsAnimated.push(element);
+    document.addEventListener('click', (event) => {
+        if (
+            navMenu &&
+            navMenu.classList.contains('active') &&
+            !navMenu.contains(event.target) &&
+            !hamburger.contains(event.target)
+        ) {
+            setMenuOpen(false);
+        }
+    });
+
+    document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape') {
+            setMenuOpen(false);
+        }
+    });
+
+    // ------------------------------------------------------------------
+    // Scroll Progress, Navbar State, Back to Top & Scroll Spy
+    // ------------------------------------------------------------------
+    const sections = navLinks
+        .map((link) => {
+            const id = link.getAttribute('href');
+            return id && id.startsWith('#') ? document.querySelector(id) : null;
+        })
+        .filter(Boolean);
+
+    function updateScrollUI() {
+        const scrollTop = window.scrollY || window.pageYOffset;
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const progress = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
+
+        if (scrollProgress) {
+            scrollProgress.style.width = `${progress}%`;
+        }
+
+        if (navbar) {
+            navbar.classList.toggle('scrolled', scrollTop > 40);
+        }
+
+        if (backToTop) {
+            backToTop.classList.toggle('show', scrollTop > 380);
+        }
+
+        // Scroll spy
+        const marker = scrollTop + 180;
+        let currentId = sections.length ? sections[0].id : '';
+        for (const section of sections) {
+            if (section.offsetTop <= marker) {
+                currentId = section.id;
+            }
+        }
+        // Highlight Contact at bottom of page
+        if (window.innerHeight + scrollTop >= document.documentElement.scrollHeight - 24) {
+            const last = sections[sections.length - 1];
+            if (last) currentId = last.id;
+        }
+
+        navLinks.forEach((link) => {
+            const href = link.getAttribute('href');
+            link.classList.toggle('active', href === `#${currentId}`);
+        });
+    }
+
+    let scrollTicking = false;
+    window.addEventListener('scroll', () => {
+        if (!scrollTicking) {
+            window.requestAnimationFrame(() => {
+                updateScrollUI();
+                scrollTicking = false;
+            });
+            scrollTicking = true;
+        }
+    }, { passive: true });
+
+    updateScrollUI();
+
+    if (backToTop) {
+        backToTop.addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: prefersReducedMotion ? 'auto' : 'smooth' });
+        });
+    }
+
+    // ------------------------------------------------------------------
+    // Print / Save PDF
+    // ------------------------------------------------------------------
+    if (printProfileBtn) {
+        printProfileBtn.addEventListener('click', () => {
+            window.print();
+        });
+    }
+
+    // ------------------------------------------------------------------
+    // Scroll Reveal Animations
+    // ------------------------------------------------------------------
+    const revealItems = document.querySelectorAll('.reveal');
+    if (prefersReducedMotion || !('IntersectionObserver' in window)) {
+        revealItems.forEach((el) => el.classList.add('visible'));
+    } else {
+        const revealObserver = new IntersectionObserver(
+            (entries, observer) => {
+                entries.forEach((entry) => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            },
+            { threshold: 0.12, rootMargin: '0px 0px -40px 0px' }
+        );
+        revealItems.forEach((el) => revealObserver.observe(el));
+    }
+
+    // ------------------------------------------------------------------
+    // Circular Progress Rings
+    // ------------------------------------------------------------------
+    const RING_CIRCUMFERENCE = 2 * Math.PI * 50; // r = 50 -> ~314.159
+
+    function animateRing(el) {
+        const circle = el.querySelector('.progress-ring-fill');
+        const percent = parseInt(el.getAttribute('data-percent') || '0', 10);
+        if (!circle) return;
+        const clamped = Math.max(0, Math.min(100, percent));
+        const offset = RING_CIRCUMFERENCE - (clamped / 100) * RING_CIRCUMFERENCE;
+        circle.style.strokeDasharray = String(RING_CIRCUMFERENCE);
+        circle.style.strokeDashoffset = String(offset);
+    }
+
+    const rings = document.querySelectorAll('.circular-progress');
+    if (prefersReducedMotion || !('IntersectionObserver' in window)) {
+        rings.forEach(animateRing);
+    } else {
+        const ringObserver = new IntersectionObserver(
+            (entries, observer) => {
+                entries.forEach((entry) => {
+                    if (entry.isIntersecting) {
+                        animateRing(entry.target);
+                        observer.unobserve(entry.target);
+                    }
+                });
+            },
+            { threshold: 0.25 }
+        );
+        rings.forEach((ring) => ringObserver.observe(ring));
+    }
+
+    // ------------------------------------------------------------------
+    // Hero KPI Count-up Animation
+    // ------------------------------------------------------------------
+    const kpiValues = document.querySelectorAll('.kpi-value[data-count]');
+    if (!prefersReducedMotion) {
+        kpiValues.forEach((el) => {
+            const target = parseInt(el.getAttribute('data-count') || '0', 10);
+            const suffix = el.getAttribute('data-suffix') || '';
+            const duration = 1100;
+            const start = performance.now();
+
+            function step(now) {
+                const elapsed = now - start;
+                const t = Math.min(1, elapsed / duration);
+                const eased = 1 - Math.pow(1 - t, 3);
+                el.textContent = `${Math.round(target * eased)}${suffix}`;
+                if (t < 1) {
+                    requestAnimationFrame(step);
                 }
             }
+            requestAnimationFrame(step);
         });
     }
 
-    // Check skills on scroll
-    $(window).on('scroll', function() {
-        animateCircularProgress();
-    });
+    // ------------------------------------------------------------------
+    // Skill Category Filter Tabs
+    // ------------------------------------------------------------------
+    const filterTabs = document.querySelectorAll('.filter-tab');
+    const skillCards = document.querySelectorAll('.skill-card');
 
-    // Initial check for skills
-    animateCircularProgress();
+    filterTabs.forEach((tab) => {
+        tab.addEventListener('click', () => {
+            const filter = tab.getAttribute('data-filter');
 
-    // Back to Top Button
-    var backToTop = $('#backToTop');
-    
-    $(window).on('scroll', function() {
-        if ($(window).scrollTop() > 300) {
-            backToTop.addClass('show');
-        } else {
-            backToTop.removeClass('show');
-        }
-    });
-
-    backToTop.on('click', function() {
-        $('html, body').animate({
-            scrollTop: 0
-        }, 800);
-    });
-
-    // Navbar Background on Scroll
-    $(window).on('scroll', function() {
-        if ($(window).scrollTop() > 50) {
-            $('.navbar').css({
-                'background': 'rgba(255, 255, 255, 0.98)',
-                'box-shadow': '0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06)'
+            filterTabs.forEach((t) => {
+                const active = t === tab;
+                t.classList.toggle('active', active);
+                t.setAttribute('aria-selected', String(active));
             });
-        } else {
-            $('.navbar').css({
-                'background': 'rgba(255, 255, 255, 0.98)',
-                'box-shadow': '0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06)'
-            });
-        }
-    });
 
-    // Project Cards Hover Animation
-    $('.project-card').on('mouseenter', function() {
-        $(this).find('.project-icon').css({
-            'transform': 'rotate(10deg) scale(1.1)',
-            'transition': 'transform 0.3s ease'
-        });
-    }).on('mouseleave', function() {
-        $(this).find('.project-icon').css({
-            'transform': 'rotate(0deg) scale(1)',
-            'transition': 'transform 0.3s ease'
-        });
-    });
-
-    // Timeline Items Animation
-    $('.timeline-item, .exp-item').on('mouseenter', function() {
-        $(this).find('.timeline-marker, .exp-marker').css({
-            'transform': 'scale(1.3)',
-            'transition': 'transform 0.3s ease'
-        });
-    }).on('mouseleave', function() {
-        $(this).find('.timeline-marker, .exp-marker').css({
-            'transform': 'scale(1)',
-            'transition': 'transform 0.3s ease'
-        });
-    });
-
-    // Achievement Cards Tilt Effect
-    $('.achievement-card').on('mousemove', function(e) {
-        var card = $(this);
-        var cardOffset = card.offset();
-        var x = e.pageX - cardOffset.left;
-        var y = e.pageY - cardOffset.top;
-        var centerX = card.outerWidth() / 2;
-        var centerY = card.outerHeight() / 2;
-        var rotateX = (y - centerY) / 10;
-        var rotateY = (centerX - x) / 10;
-
-        card.css({
-            'transform': 'perspective(1000px) rotateX(' + rotateX + 'deg) rotateY(' + rotateY + 'deg) translateY(-10px)',
-            'transition': 'none'
-        });
-    }).on('mouseleave', function() {
-        $(this).css({
-            'transform': 'perspective(1000px) rotateX(0) rotateY(0) translateY(0)',
-            'transition': 'transform 0.3s ease'
-        });
-    });
-
-    // Contact Cards Pulse Animation
-    $('.contact-card').on('mouseenter', function() {
-        $(this).find('i').css({
-            'animation': 'pulse 1s ease infinite'
-        });
-    }).on('mouseleave', function() {
-        $(this).find('i').css({
-            'animation': 'none'
-        });
-    });
-
-    // Add pulse animation to CSS dynamically
-    if (!$('#dynamic-styles').length) {
-        $('head').append(`
-            <style id="dynamic-styles">
-                @keyframes pulse {
-                    0%, 100% { transform: scale(1); }
-                    50% { transform: scale(1.1); }
+            skillCards.forEach((card) => {
+                const category = card.getAttribute('data-category');
+                const show = filter === 'all' || category === filter;
+                card.classList.toggle('is-hidden', !show);
+                if (show) {
+                    card.classList.add('visible');
+                    const ring = card.querySelector('.circular-progress');
+                    if (ring) {
+                        requestAnimationFrame(() => animateRing(ring));
+                    }
                 }
-            </style>
-        `);
-    }
-
-    // Parallax Effect for Hero Section
-    $(window).on('scroll', function() {
-        var scrolled = $(window).scrollTop();
-        var hero = $('.hero');
-        if (scrolled < hero.outerHeight()) {
-            hero.css('transform', 'translateY(' + (scrolled * 0.5) + 'px)');
-        }
+            });
+        });
     });
 
-    // Counter Animation for Years of Experience
-    function animateCounter() {
-        var experienceSection = $('#experience');
-        var expTop = experienceSection.offset().top;
-        var expBottom = expTop + experienceSection.outerHeight();
-        var viewportTop = $(window).scrollTop();
-        var viewportBottom = viewportTop + $(window).height();
-
-        if (expBottom > viewportTop && expTop < viewportBottom) {
-            var counterAnimated = $('.hero-subtitle').data('animated');
-            if (!counterAnimated) {
-                $('.hero-subtitle').data('animated', true);
-                // Counter animation can be added here if needed
-            }
-        }
-    }
-
-    $(window).on('scroll', function() {
-        animateCounter();
-    });
-
-    // Smooth reveal animation for sections
-    function revealOnScroll() {
-        $('.section').each(function() {
-            var sectionTop = $(this).offset().top;
-            var sectionBottom = sectionTop + $(this).outerHeight();
-            var viewportTop = $(window).scrollTop();
-            var viewportBottom = viewportTop + $(window).height();
-
-            if (sectionBottom > viewportTop && sectionTop < viewportBottom) {
-                $(this).addClass('revealed');
-            }
+    // ------------------------------------------------------------------
+    // Spotlight Pointer Glow on Cards
+    // ------------------------------------------------------------------
+    if (window.matchMedia('(pointer: fine)').matches) {
+        const spotlightCards = document.querySelectorAll('[data-spotlight]');
+        spotlightCards.forEach((card) => {
+            card.addEventListener('pointermove', (event) => {
+                const rect = card.getBoundingClientRect();
+                const x = ((event.clientX - rect.left) / rect.width) * 100;
+                const y = ((event.clientY - rect.top) / rect.height) * 100;
+                card.style.setProperty('--mouse-x', `${x}%`);
+                card.style.setProperty('--mouse-y', `${y}%`);
+            });
         });
     }
 
-    $(window).on('scroll', function() {
-        revealOnScroll();
-    });
+    // ------------------------------------------------------------------
+    // Copy to Clipboard + Toast Notification
+    // ------------------------------------------------------------------
+    let toastTimer = null;
 
-    // Initial reveal check
-    revealOnScroll();
-
-    // Add typing effect to hero name (optional enhancement)
-    function typeWriter(element, text, speed) {
-        var i = 0;
-        element.textContent = '';
-        function type() {
-            if (i < text.length) {
-                element.textContent += text.charAt(i);
-                i++;
-                setTimeout(type, speed);
-            }
-        }
-        type();
+    function showToast(message) {
+        if (!toast || !toastMessage) return;
+        toastMessage.textContent = message;
+        toast.classList.add('show');
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+            toast.classList.remove('show');
+        }, 2600);
     }
 
-    // Initialize all animations on page load
-    setTimeout(function() {
-        checkScroll();
-        animateCircularProgress();
-    }, 100);
-});
+    function fallbackCopy(text) {
+        const input = document.createElement('textarea');
+        input.value = text;
+        input.setAttribute('readonly', '');
+        input.style.position = 'fixed';
+        input.style.opacity = '0';
+        document.body.appendChild(input);
+        input.select();
+        let ok = false;
+        try {
+            ok = document.execCommand('copy');
+        } catch (e) {
+            ok = false;
+        }
+        document.body.removeChild(input);
+        return ok;
+    }
 
+    document.querySelectorAll('[data-copy]').forEach((btn) => {
+        btn.addEventListener('click', async () => {
+            const value = btn.getAttribute('data-copy');
+            const label = btn.getAttribute('data-label') || 'Value';
+            if (!value) return;
+
+            let copied = false;
+            if (navigator.clipboard && window.isSecureContext) {
+                try {
+                    await navigator.clipboard.writeText(value);
+                    copied = true;
+                } catch (e) {
+                    copied = fallbackCopy(value);
+                }
+            } else {
+                copied = fallbackCopy(value);
+            }
+
+            if (copied) {
+                showToast(`${label} copied: ${value}`);
+            } else {
+                showToast(`Could not copy ${label}`);
+            }
+        });
+    });
+})();
