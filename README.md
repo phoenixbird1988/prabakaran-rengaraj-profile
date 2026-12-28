@@ -1,82 +1,35 @@
-# R. Prabakaran - Profile Website
+# Prabakaran Rengaraj — Portfolio Website
 
-A modern, animated profile website showcasing professional experience, skills, and projects.
+A modern, responsive portfolio website showcasing **14+ years** of Full Stack PHP, SaaS, eCommerce, Team Leadership, and AI-assisted development experience.
 
 ## Features
 
-- **Modern UI/UX**: Clean, professional design with gradient themes
-- **Smooth Animations**: Fade-in, slide-up, and scroll-triggered animations
-- **Interactive Elements**: Hover effects, animated skill bars, and interactive timelines
-- **Responsive Design**: Fully responsive layout for mobile, tablet, and desktop
-- **Smooth Navigation**: Anchor links with smooth scrolling
-- **jQuery Animations**: Dynamic animations and interactive features
+- **Dark / Light Theme Toggle** with `localStorage` persistence and no flash on load.
+- **Interactive UI**: Scroll progress bar, floating navbar with scroll spy, mobile drawer, pointer spotlight glow, KPI count-up, and animated circular skill rings.
+- **Filterable Skills Matrix**: Core Engineering, Platforms & Delivery, and AI & Modern Tooling (`Claude`, `Cursor`, `ChatGPT`, `AntiGravity`, `Vibe Code`, `VS Code`).
+- **Career Timeline & Working Projects**: Full history from Hiox Softwares (2010) to Klio-Tech LLP (Present), including OrchidPOS, DiveShop360, and Versatile Soft Solutions project links.
+- **Downloadable Updated Resume PDF** (`Prabakaran_Rengaraj_Resume.pdf`) wired to the **Save PDF** button, plus one-click copy-to-clipboard toast notifications.
+- **Privacy Hygiene**: Sensitive identifiers such as passport numbers are excluded from the public site.
 
 ## Technologies Used
 
 - HTML5
-- CSS3 (with animations and transitions)
-- jQuery 3.7.1
-- Font Awesome 6.4.0 (for icons)
+- CSS3 (custom design system with CSS variables, glassmorphism, animations)
+- Vanilla JavaScript (ES6+, zero build step)
+- Font Awesome 6.5.2 & Google Fonts (`Plus Jakarta Sans`, `Inter`, `JetBrains Mono`)
 
 ## File Structure
 
+```text
+prabakaran-rengaraj-profile/
+├── index.html          # Portfolio structure and content
+├── style.css           # Dark/light theme design system and animations
+├── script.js           # Theme toggle, scroll spy, rings, filters, copy toast
+├── Prabakaran_Rengaraj_Resume.pdf # Updated downloadable resume PDF
+├── SECURITY.md
+└── README.md
 ```
-Profile/
-├── index.html          # Main HTML structure
-├── css/
-│   └── style.css      # Styling and animations
-├── js/
-│   └── script.js      # jQuery animations and interactivity
-└── README.md          # Project documentation
-```
-
-## Sections
-
-1. **Hero Section**: Name, title, and contact information
-2. **Career Objective**: Professional goals and aspirations
-3. **Profile Summary**: Overview of experience and expertise
-4. **Technical Skills**: Animated skill bars for various technologies
-5. **Academic Qualification**: Timeline-style education history
-6. **Work Experience**: Interactive timeline of professional experience
-7. **Work Projects**: Grid layout of projects with hover effects
-8. **Achievements**: Notable accomplishments
-9. **Personal Details**: Personal information
-10. **Contact**: Contact information and footer
-
-## Animations
-
-- Scroll-triggered fade-in animations
-- Animated skill progress bars
-- Hover effects on cards and buttons
-- Smooth scroll navigation
-- Parallax effects on hero section
-- Back-to-top button with fade animation
-- Mobile menu toggle animation
-
-## Responsive Breakpoints
-
-- **Desktop**: Full layout with multi-column grids
-- **Tablet** (768px): Adjusted layouts, single column timelines
-- **Mobile** (480px): Stacked layouts, optimized spacing
-
-## Browser Support
-
-- Chrome (latest)
-- Firefox (latest)
-- Safari (latest)
-- Edge (latest)
 
 ## Usage
 
-Simply open `index.html` in a web browser. No build process or server required.
-
-## Customization
-
-- Colors can be modified in CSS variables (`:root` in `style.css`)
-- Animation speeds can be adjusted in CSS transitions
-- Content can be updated directly in `index.html`
-
-## License
-
-Personal portfolio website - All rights reserved.
-
+Open `index.html` directly in a browser or deploy as a static site (GitHub Pages / Vercel).
