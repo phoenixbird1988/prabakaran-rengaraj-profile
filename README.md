@@ -7,7 +7,7 @@ A modern, responsive portfolio website showcasing **14+ years** of Full Stack PH
 - **Dark / Light Theme Toggle** with `localStorage` persistence and no flash on load.
 - **Interactive UI**: Scroll progress bar, floating navbar with scroll spy, mobile drawer, pointer spotlight glow, KPI count-up, and animated circular skill rings.
 - **Filterable Skills Matrix**: Core Engineering, Platforms & Delivery, and AI & Modern Tooling (`Claude`, `Cursor`, `ChatGPT`, `AntiGravity`, `Vibe Code`, `VS Code`).
-- **Career Timeline & Working Projects**: Full history from Hiox Softwares (2010) to Klio-Tech LLP (Present), including OrchidPOS, DiveShop360, and Versatile Soft Solutions project links.
+- **Career Timeline & Working Projects**: Full history from Hiox Softwares (2010) to Klio-Tech LLP (Nov 2023 – Feb 2027), including OrchidPOS, DiveShop360, and Versatile Soft Solutions project links.
 - **Downloadable Updated Resume PDF** (`Prabakaran_Rengaraj_Thuraiyur_9790237418_resume.pdf`) wired to the **Save PDF** button, plus one-click copy-to-clipboard toast notifications.
 - **Privacy Hygiene**: Sensitive identifiers such as passport numbers are excluded from the public site.
 
